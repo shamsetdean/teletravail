@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le télétravail et la déconnexion des agents publics : le guide animé</title>
+<meta name="description" content="Guide animé pour les collectivités et leurs agents : règles du télétravail dans la fonction publique, demande, refus, forfait, dérogations et droit à la déconnexion.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/teletravail/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/teletravail/">
+<meta property="og:title" content="Le télétravail et la déconnexion des agents publics : le guide animé">
+<meta property="og:description" content="Jours autorisés, demande, refus, forfait, déconnexion. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/teletravail/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le télétravail et la déconnexion des agents publics, guide animé, avec une maison dorée">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le télétravail et la déconnexion des agents publics : le guide animé">
+<meta name="twitter:description" content="Jours autorisés, demande, refus, forfait, déconnexion. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/teletravail/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .screen{animation:screen 2.4s ease-in-out infinite}
+  @keyframes screen{0%,100%{opacity:.55}50%{opacity:1}}
+  .who{margin-top:30px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .who-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+  .who-row select{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);max-width:100%}
+  .days{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .days span{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--ink);transition:background .4s,color .4s,transform .4s}
+  .days span.home{background:var(--teal);color:#fff;transform:translateY(-4px)}
+  .days span.flex{background:var(--gold);color:var(--ink);transform:translateY(-4px)}
+  .who-out{margin-top:20px;padding:18px 20px;border-radius:14px;font-size:1.02rem;animation:fadeup .35s;background:#e8f6f4;border-left:6px solid var(--teal)}
+  .who-out b{display:block;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:6px}
+  .legend{font-size:.85rem;color:var(--muted);margin-top:8px}
+  @media (prefers-reduced-motion:reduce){.hero-ico .screen{animation:none}.days span{transition:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="TÉLÉTRAVAIL et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><path d="M8 30 L32 10 L56 30" fill="none" stroke="#f3a712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 26 V54 H50 V26" fill="none" stroke="#f3a712" stroke-width="3" stroke-linejoin="round"/><rect x="21" y="32" width="22" height="14" rx="2" fill="#f3a712"/><path d="M18 50h28" stroke="#f3a712" stroke-width="3" stroke-linecap="round"/></svg><span><b>TÉLÉTRAVAIL</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">Le télétravail et la déconnexion des agents publics, expliqués simplement</span><span aria-hidden="true">Le télétravail,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Combien de jours, comment demander, ce qui est pris en charge, et le droit de ne pas répondre hors du temps de travail. Chaque point renvoie aux textes officiels.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g transform="translate(1 1)"><path class="draw" d="M3 22 L25 4 L47 22" fill="none" stroke="#f3a712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" d="M8 18 V46 H42 V18" fill="#183a52" stroke="#f3a712" stroke-width="2" stroke-linejoin="round"/><rect x="15" y="24" width="20" height="13" rx="2" fill="#14213d" stroke="#f3a712" stroke-width="1.6"/><rect class="screen" x="17" y="26" width="16" height="9" rx="1" fill="#1b998b"/><path d="M12 41h26" stroke="#f3a712" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Les bases</a><a href="#jours">Combien de jours</a><a href="#demande">Le parcours</a><a href="#frais">Matériel et forfait</a><a href="#deconnexion">Déconnexion</a><a href="#jeu">Conforme ou pas</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Le télétravail, un cadre commun</h2>
+    <p class="lead">Le télétravail des agents publics repose sur l'article L430-1 du code général de la fonction publique (CGFP) et, depuis le 1er août 2026, sur sa partie réglementaire, qui reprend l'ancien décret n° 2016-151 du 11 février 2016. L'accord du 13 juillet 2021, signé à l'unanimité, en fixe les principes pour les trois versants de la fonction publique.</p>
+    <span class="ref">CGFP, art. L430-1 et R431-1 à D433-11 ; accord du 13 juillet 2021</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">Volontariat</div><b>À la demande de l'agent</b><p>L'agent n'a pas à justifier sa demande. Le télétravail peut toutefois être imposé en cas de circonstances exceptionnelles.</p><span class="ref">fonction-publique.gouv.fr</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">Alternance</div><b>3 jours au plus</b><p>Au maximum 3 jours de télétravail par semaine pour un temps plein, et au moins 2 jours sur site. Ces seuils peuvent se calculer par mois.</p><span class="ref">Service-public.fr</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Réversibilité</div><b>Un retour possible</b><p>Le télétravail peut prendre fin à tout moment, par écrit, à la demande de l'agent ou de l'administration, avec un préavis de 2 mois.</p><span class="ref">Service-public.fr</span></div>
+  </div>
+  <div class="warn reveal"><b>En collectivité :</b> les modalités sont fixées par une délibération de l'organe délibérant, après avis du comité social territorial. <span class="ref">Service-public.fr ; CDG 33</span></div>
+</div></section>
+<section id="jours"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Combien de jours puis-je télétravailler ?</h2>
+    <p class="lead">Choisissez votre situation. L'outil rappelle la règle et ses dérogations.</p>
+    <span class="ref">Service-public.fr, « Télétravail dans la fonction publique »</span>
+  </div>
+  <div class="who reveal">
+    <div class="who-row">
+      <label>Ma situation
+        <select id="ttS">
+          <option value="std">Agent à temps plein, cas général</option>
+          <option value="sante">Mon état de santé ou un handicap le justifie</option>
+          <option value="enceinte">Je suis enceinte</option>
+          <option value="aidant">Je remplis les conditions du congé de proche aidant</option>
+          <option value="excep">Une situation exceptionnelle perturbe l'accès au service</option>
+        </select></label>
+    </div>
+    <div class="days" id="ttDays" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span></div>
+    <div class="who-out" id="ttOut" aria-live="polite"></div>
+  </div>
+</div></section>
+<section id="demande"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>De la demande à la fin : le parcours</h2>
+    <p class="lead">Les étapes sont encadrées par le code général de la fonction publique. Ouvrez chaque étape.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>1. La demande écrite<span class="plus">+</span></button><div class="body">L'agent précise le régime souhaité (régulier ou ponctuel), le ou les lieux et le nombre de jours. Pour le domicile ou un autre lieu privé, une attestation de conformité des installations est jointe. Un changement de fonctions impose une nouvelle demande. <span class="ref">Service-public.fr</span></div></div>
+    <div class="right reveal"><button>2. La réponse dans le mois<span class="plus">+</span></button><div class="body">L'administration répond par écrit dans le mois qui suit la réception de la demande, ou la date limite en cas de campagne de recensement. <span class="ref">Service-public.fr</span></div></div>
+    <div class="right reveal"><button>3. Un refus motivé<span class="plus">+</span></button><div class="body">Le refus est motivé et précédé d'un entretien. En cas de refus d'une première demande ou d'un renouvellement, l'agent peut saisir la commission administrative paritaire (fonctionnaire) ou la commission consultative paritaire (contractuel). <span class="ref">Service-public.fr</span></div></div>
+    <div class="right reveal"><button>4. La période d'adaptation<span class="plus">+</span></button><div class="body">L'autorisation peut prévoir une période d'adaptation de 3 mois au maximum. <span class="ref">Service-public.fr</span></div></div>
+    <div class="right reveal"><button>5. La fin du télétravail<span class="plus">+</span></button><div class="body">Elle intervient par écrit, avec un préavis de 2 mois, ramené à 1 mois pendant la période d'adaptation. L'administration peut le réduire pour nécessité de service motivée. Si elle met fin au télétravail, sa décision est motivée et précédée d'un entretien. <span class="ref">Service-public.fr</span></div></div>
+  </div>
+</div></section>
+<section id="frais"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Matériel et forfait télétravail</h2>
+    <p class="lead">Retournez les cartes pour savoir qui paie quoi.</p>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Le matériel</h3><small>Retourner la carte</small></div><div class="face back">L'administration prend en charge les coûts directs du télétravail : matériels, logiciels, abonnements, communications, outils, et leur maintenance. <span class="ref">Service-public.fr</span></div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>Le forfait télétravail</h3><small>Retourner la carte</small></div><div class="face back">2,88 euros par jour télétravaillé, dans la limite de 253,44 euros par an, soit 88 jours. Il n'est pas soumis à cotisation. <span class="ref">Service-public.fr ; arrêté du 26 août 2021</span></div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>En collectivité</h3><small>Retourner la carte</small></div><div class="face back">Le forfait est mis en œuvre sur délibération. L'organe délibérant ne peut pas moduler le montant journalier, mais peut fixer un plafond annuel inférieur. <span class="ref">DGCL, collectivites-locales.gouv.fr</span></div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Les repas</h3><small>Retourner la carte</small></div><div class="face back">Les frais de repas restent à la charge de l'agent, sauf titres-restaurant si l'administration en attribue. <span class="ref">Service-public.fr</span></div></div></div>
+  </div>
+</div></section>
+<section id="deconnexion"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Le droit à la déconnexion</h2>
+    <p class="lead">C'est le droit, pour tout agent public, de ne pas être connecté à un outil numérique professionnel en dehors de son temps de travail. Consacré par l'accord du 13 juillet 2021, il dépasse le seul cadre du télétravail. Ses modalités se négocient localement. Cochez les mesures prévues dans votre collectivité.</p>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Négocier les modalités localement</h3><p>L'accord prévoit que les modalités du droit à la déconnexion sont négociées dans le cadre du dialogue social de proximité.</p><span class="ref">Accord du 13 juillet 2021</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Former au bon usage des outils numériques</h3><p>Préciser le contenu, la durée et les publics visés.</p><span class="ref">fonction-publique.gouv.fr</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Fixer les modalités pratiques de déconnexion</h3><p>Par exemple, les plages pendant lesquelles aucune réponse n'est attendue.</p><span class="ref">fonction-publique.gouv.fr</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Adapter la charge au temps de travail</h3><p>Ajuster l'organisation pour que la charge tienne dans le temps de travail.</p><span class="ref">fonction-publique.gouv.fr</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Informer tous les agents</h3><p>Une information complète sur le dispositif.</p><span class="ref">fonction-publique.gouv.fr</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Suivre la mise en œuvre</h3><p>Prévoir un suivi du plan d'actions.</p><span class="ref">fonction-publique.gouv.fr</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+<section id="jeu"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Conforme ou pas ?</h2>
+    <p class="lead">Dix situations vécues dans les services. La règle est-elle respectée ?</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Conforme</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Pas conforme</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Conforme</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Pas conforme</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Service-public.fr, « Télétravail dans la fonction publique » (vérifié le 1er août 2026) : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F13974" target="_blank" rel="noopener">https://www.service-public.gouv.fr/particuliers/vosdroits/F13974</a></li>
+    <li>Code général de la fonction publique, Légifrance (article L430-1 et articles R431-1 à D433-11) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000044416551" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000044416551</a></li>
+    <li>Décret n° 2026-366 du 7 mai 2026 (livre IV de la partie réglementaire du CGFP), fonction-publique.gouv.fr : <a href="https://www.fonction-publique.gouv.fr/toutes-les-actualites/le-livre-iv-de-la-partie-reglementaire-du-code-general-de-la-fonction-publique-cgfp-est-publie" target="_blank" rel="noopener">https://www.fonction-publique.gouv.fr/toutes-les-actualites/le-livre-iv-de-la-partie-reglementaire-du-code-general-de-la-fonction-publique-cgfp-est-publie</a></li>
+    <li>Décret n° 2016-151 du 11 février 2016 (version abrogée au 1er août 2026), Légifrance : <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032036983" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032036983</a></li>
+    <li>Accord du 13 juillet 2021 relatif à la mise en œuvre du télétravail dans la fonction publique : <a href="https://www.fonction-publique.gouv.fr/index%2ephp/accords/accord-relatif-la-mise-en-oeuvre-du-teletravail-dans-la-fonction-publique" target="_blank" rel="noopener">https://www.fonction-publique.gouv.fr/index%2ephp/accords/accord-relatif-la-mise-en-oeuvre-du-teletravail-dans-la-fonction-publique</a></li>
+    <li>fonction-publique.gouv.fr, « Le télétravail dans la fonction publique » : <a href="https://www.fonction-publique.gouv.fr/etre-agent-public/mon-quotidien-au-travail/le-teletravail-dans-la-fonction-publique" target="_blank" rel="noopener">https://www.fonction-publique.gouv.fr/etre-agent-public/mon-quotidien-au-travail/le-teletravail-dans-la-fonction-publique</a></li>
+    <li>fonction-publique.gouv.fr, « Le droit à la déconnexion dans la fonction publique » : <a href="https://www.fonction-publique.gouv.fr/etre-agent-public/mon-quotidien-au-travail/qualite-de-vie-au-travail/le-droit-la-deconnexion-dans-la-fonction-publique" target="_blank" rel="noopener">https://www.fonction-publique.gouv.fr/etre-agent-public/mon-quotidien-au-travail/qualite-de-vie-au-travail/le-droit-la-deconnexion-dans-la-fonction-publique</a></li>
+    <li>DGCL, « Réévaluation du plafond annuel du forfait télétravail au titre de l'année 2024 dans la fonction publique » : <a href="https://collectivites-locales.gouv.fr/files/FPT/Lettre%20FPT/R%C3%A9%C3%A9valuation%20du%20plafond%20annuel%20du%20forfait%20t%C3%A9l%C3%A9travail%20au%20titre%20de%20l%E2%80%99ann%C3%A9e%202024%20dans%20la%20fonction%20publique1.pdf" target="_blank" rel="noopener">https://collectivites-locales.gouv.fr/files/FPT/Lettre%20FPT/R%C3%A9%C3%A9valuation%20du%20plafond%20annuel%20du%20forfait%20t%C3%A9l%C3%A9travail%20au%20titre%20de%20l%E2%80%99ann%C3%A9e%202024%20dans%20la%20fonction%20publique1.pdf</a></li>
+    <li>CDG 33, note d'information « Le télétravail dans la fonction publique » : <a href="https://www.cdg33.fr/wp-content/uploads/ressources/20211216_MUT_TELETRAV.pdf" target="_blank" rel="noopener">https://www.cdg33.fr/wp-content/uploads/ressources/20211216_MUT_TELETRAV.pdf</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["sans flou", "en clair", "pour les agents", "pas à pas"], "orbit": [], "checkDone": "votre plan de déconnexion est complet.", "game": [{"s": "Une collectivité autorise le télétravail sans délibération ni avis du comité social territorial.", "v": 0, "e": "En fonction publique territoriale, les modalités sont fixées par délibération, après avis du comité social territorial."}, {"s": "Un chef de service refuse une demande par oral, sans motif ni entretien.", "v": 0, "e": "Le refus doit être écrit, motivé et précédé d'un entretien. L'agent peut saisir la CAP ou la CCP."}, {"s": "Un agent à temps plein télétravaille 3 jours et vient 2 jours sur site.", "v": 1, "e": "C'est le maximum de droit commun : 3 jours de télétravail et au moins 2 jours sur site."}, {"s": "Une agente enceinte demande à télétravailler plus de 3 jours par semaine.", "v": 1, "e": "La grossesse fait partie des cas où l'agent peut demander à dépasser 3 jours (service-public.fr)."}, {"s": "Un agent en astreinte considère ses périodes d'astreinte comme du télétravail.", "v": 0, "e": "Les astreintes ne sont pas du télétravail (service-public.fr)."}, {"s": "La collectivité fournit l'ordinateur portable et prend en charge sa maintenance.", "v": 1, "e": "L'administration prend en charge les coûts directs du télétravail, dont les matériels et leur maintenance."}, {"s": "Une délibération fixe le forfait télétravail à 1,50 euro par jour.", "v": 0, "e": "L'organe délibérant ne peut pas moduler le montant journalier, fixé à 2,88 euros. Il peut seulement fixer un plafond annuel plus bas (DGCL)."}, {"s": "L'administration met fin au télétravail d'un agent par écrit, avec un préavis de 2 mois, après un entretien et une décision motivée.", "v": 1, "e": "C'est la procédure prévue, avec préavis de 2 mois hors période d'adaptation."}, {"s": "Reprocher à un agent de ne pas avoir répondu à un courriel non urgent envoyé à 23 heures.", "v": 0, "e": "Le droit à la déconnexion permet de ne pas répondre aux sollicitations hors du temps de travail sans risque de sanction (fonction-publique.gouv.fr)."}, {"s": "Un agent qui change de poste dépose une nouvelle demande de télétravail.", "v": 1, "e": "Un changement de fonctions impose une nouvelle demande (service-public.fr)."}], "quiz": [{"q": "Quel article du CGFP fonde le télétravail des agents publics ?", "o": ["L430-1", "L121-7", "L134-5"], "a": 0, "e": "Avec, depuis le 1er août 2026, les articles R431-1 à D433-11 de la partie réglementaire."}, {"q": "Nombre maximal de jours de télétravail par semaine pour un temps plein (cas général) :", "o": ["1", "3", "5"], "a": 1, "e": "Avec au moins 2 jours sur site, seuils calculables par mois."}, {"q": "Délai de réponse à une demande de télétravail :", "o": ["Une semaine", "Un mois", "Six mois"], "a": 1, "e": "Réponse écrite dans le mois suivant la réception."}, {"q": "Préavis pour mettre fin au télétravail, hors période d'adaptation :", "o": ["2 mois", "15 jours", "Aucun"], "a": 0, "e": "Il est d'un mois pendant la période d'adaptation."}, {"q": "Montant journalier du forfait télétravail :", "o": ["1,00 euro", "2,88 euros", "10 euros"], "a": 1, "e": "Dans la limite de 253,44 euros par an."}, {"q": "En collectivité, qui fixe les modalités du télétravail ?", "o": ["Chaque agent", "L'organe délibérant, après avis du comité social territorial", "Le préfet"], "a": 1, "e": "Par une délibération."}, {"q": "Le droit à la déconnexion concerne :", "o": ["Seulement les télétravailleurs", "Tous les agents publics", "Seulement les cadres"], "a": 1, "e": "Il dépasse le cadre du télétravail (fonction-publique.gouv.fr)."}, {"q": "Pour une raison de santé, une dérogation au-delà de 3 jours est accordée pour :", "o": ["6 mois au maximum, renouvelables", "10 ans", "Une journée"], "a": 0, "e": "Sur avis du médecin du travail (service-public.fr)."}], "quizPerfect": "Sans faute. Vous pouvez éteindre l'ordinateur l'esprit tranquille."};
+
+function EXTRA(){
+  const s=document.getElementById('ttS'),o=document.getElementById('ttOut'),d=document.getElementById('ttDays');
+  if(!s)return;const ds=[...d.children];
+  const R={
+    std:[3,'3 jours au plus par semaine','Au moins 2 jours sur site. Les seuils peuvent se calculer par mois, ce qui permet certaines semaines de dépasser 3 jours.'],
+    sante:[5,'Au-delà de 3 jours, sur avis du médecin du travail','Pour 6 mois au maximum, renouvelables.'],
+    enceinte:[5,'Vous pouvez demander à dépasser 3 jours','La grossesse fait partie des cas prévus.'],
+    aidant:[5,'Vous pouvez demander à dépasser 3 jours','Si vous remplissez les conditions du congé de proche aidant.'],
+    excep:[5,'Vous pouvez demander à dépasser 3 jours','En cas de situation exceptionnelle et temporaire qui perturbe l\'accès au service ou le travail sur site.']
+  };
+  const run=()=>{const r=R[s.value];
+    ds.forEach((x,i)=>{x.className=i<3?'home':(r[0]>3?'flex':'')});
+    o.innerHTML='<b>'+r[1]+'</b>'+r[2]+'<div class="legend">Vert : télétravail de droit commun. Doré : jours possibles par dérogation.</div><span class="ref">Service-public.fr</span>'};
+  s.onchange=run;run();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
