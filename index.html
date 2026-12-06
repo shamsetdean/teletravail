@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://shamsetdean.github.io/teletravail/og-image.png">
 <style>
   :root{
-    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --ink:#14213d; --paper:#fbf8f1; --accent:#b0380c; --teal:#1b998b;
     --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
     --navh:52px; --radius:18px;
   }
@@ -313,6 +313,10 @@
   .legend{font-size:.85rem;color:var(--muted);margin-top:8px}
   @media (prefers-reduced-motion:reduce){.hero-ico .screen{animation:none}.days span{transition:none}}
 
+
+/* Accessibilité (RGAA, critère 3.3) : contrastes renforcés sur fond clair */
+.tl,.back,.lvl,.badge,.home{--teal:#0f766e}
+.tl{--gold:#a16207}
 </style>
 </head>
 <body>
@@ -647,7 +651,7 @@ gRender();}
 // Quiz final
 const Q=CFG.quiz;
 let qi=0,score=0;const box=$('#quizBox');
-function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+function confetti(){const c=['#b0380c','#f3a712','#1b998b','#14213d'];
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
     s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
     box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
